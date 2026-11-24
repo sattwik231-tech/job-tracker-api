@@ -1,16 +1,31 @@
+
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
 venv/
 .venv/
 
-# Environment variables
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
-# Testing
+# Testing and coverage
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 
-# IDE
+# IDE and editor
 .vscode/
+.idea/
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
