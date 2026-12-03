@@ -123,8 +123,8 @@ function JobModalContent({
     let parsedSalary: number | null = null
     if (trimmedSalary !== '') {
       parsedSalary = Number(trimmedSalary)
-      if (Number.isNaN(parsedSalary) || parsedSalary <= 20000) {
-        setError('Target annual salary must be greater than 20,000.')
+      if (Number.isNaN(parsedSalary) || parsedSalary < 20000) {
+        setError('Target annual salary must be at least 20,000.')
         return
       }
     }
@@ -278,7 +278,7 @@ function JobModalContent({
                   </span>
                   <input
                     type="number"
-                    min={20001}
+                    min={20000}
                     step={10000}
                     placeholder="e.g. 1200000"
                     value={form.salary}
