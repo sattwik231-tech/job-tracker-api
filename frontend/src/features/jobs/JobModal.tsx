@@ -106,12 +106,25 @@ function JobModalContent({
     }
 
     const trimmedUrl = form.job_url.trim()
+    if (trimmedUrl !== '') {
+      try {
+        const parsedUrl = new URL(trimmedUrl)
+        if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+          setError('Job posting URL must start with http:// or https://.')
+          return
+        }
+      } catch {
+        setError('Please enter a valid job posting URL (e.g. https://example.com).')
+        return
+      }
+    }
+
     const trimmedSalary = form.salary.trim()
     let parsedSalary: number | null = null
     if (trimmedSalary !== '') {
       parsedSalary = Number(trimmedSalary)
-      if (Number.isNaN(parsedSalary) || parsedSalary < 0) {
-        setError('Salary must be a non-negative number.')
+      if (Number.isNaN(parsedSalary) || parsedSalary <= 20000) {
+        setError('Target annual salary must be greater than 20,000.')
         return
       }
     }
@@ -184,7 +197,7 @@ function JobModalContent({
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="max-h-[78vh] overflow-y-auto px-6 py-5">
+            <form onSubmit={handleSubmit} noValidate className="max-h-[78vh] overflow-y-auto px-6 py-5">
               {error && (
                 <div className="mb-4 rounded-xl border border-[#e35336]/30 bg-[#e35336]/10 px-3.5 py-2.5 text-sm text-[#9e3b33]">
                   {error}
@@ -261,12 +274,12 @@ function JobModalContent({
 
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-semibold text-ink">
-                    Target salary (INR)
+                    Target annual salary (INR)
                   </span>
                   <input
                     type="number"
-                    min={0}
-                    step="50000"
+                    min={20001}
+                    step={10000}
                     placeholder="e.g. 1200000"
                     value={form.salary}
                     onChange={(e) => setForm((f) => ({ ...f, salary: e.target.value }))}

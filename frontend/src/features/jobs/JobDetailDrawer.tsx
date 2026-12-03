@@ -108,7 +108,7 @@ export function JobDetailDrawer({
                 </div>
                 <div>
                   <dt className="flex items-center gap-1.5 text-xs text-muted">
-                    <DollarSign size={13} /> Target salary
+                    <DollarSign size={13} /> Target annual salary
                   </dt>
                   <dd className="mt-1 font-medium text-ink">
                     {formatSalary(job.salary)}
